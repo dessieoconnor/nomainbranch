@@ -14,6 +14,11 @@ $id = $_GET['id'];
 $query = "SELECT * FROM users WHERE id = '$id'";
 $result = mysqli_query($conn, $query);
 
+// 2. SQL Injection (CWE-89)
+$id = $_GET['des'];
+$query = "SELECT * FROM users WHERE id = '$id'";
+$result = mysqli_query($conn, $query);
+
 // 3. Cross-Site Scripting (CWE-79)
 echo "Welcome " . $_GET['name'];
 
